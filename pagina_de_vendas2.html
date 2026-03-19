@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do Caos à Clareza — Aula ao Vivo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f0f;
+    --paper: #f5f0e8;
+    --cream: #ede8dc;
+    --accent: #c8440a;
+    --btn: #1a7a3c;
+    --btn-hover: #155f30;
+    --accent-light: #f0d5c8;
+    --muted: #7a7065;
+    --line: #ccc4b4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 47px,
+      var(--line) 47px,
+      var(--line) 48px
+    );
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .hero-left {
+    padding: 80px 60px 80px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-right {
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.12;
+  }
+
+  .hero-right::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.08;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .subtitle {
+    font-size: clamp(15px, 1.8vw, 18px);
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 48px;
+    max-width: 440px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .meta-item span.dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  .meta-item strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* PRICE CARD */
+  .price-card {
+    background: var(--paper);
+    border: none;
+    border-radius: 4px;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 340px;
+    animation: fadeUp 0.6s 0.2s ease both;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 40px 80px rgba(0,0,0,0.4);
+  }
+
+  .price-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .price-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 84px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+    margin-top: -8px;
+    margin-bottom: 36px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+  }
+
+  .price-value sup {
+    font-size: 28px;
+    font-weight: 700;
+    vertical-align: baseline;
+    margin-top: -8px;
+  }
+
+  .price-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  .btn-main {
+    display: block;
+    width: 100%;
+    background: var(--btn);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 18px 32px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.2s, transform 0.15s;
+    margin-bottom: 16px;
+  }
+
+  .btn-main:hover {
+    background: var(--btn-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn-note {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--line);
+    margin: 0;
+  }
+
+  /* PAIN SECTION */
+  .pain {
+    padding: 100px 80px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .pain h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 40px;
+    max-width: 640px;
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--line);
+  }
+
+  .pain-item {
+    padding: 32px 36px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    transition: background 0.2s;
+  }
+
+  .pain-item:nth-child(2n) { border-right: none; }
+  .pain-item:nth-last-child(-n+2) { border-bottom: none; }
+  .pain-item:hover { background: var(--cream); }
+
+  .pain-item .check {
+    font-size: 20px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .pain-item p {
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  .pain-item p strong {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-size: 16px;
+  }
+
+  /* WHAT YOU'LL GET */
+  .promise {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 100px 80px;
+  }
+
+  .promise-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .promise h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 60px;
+    max-width: 560px;
+  }
+
+  .promise h2 em {
+    font-style: italic;
+    color: var(--accent-light);
+  }
+
+  .promise-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px 80px;
+  }
+
+  .promise-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .promise-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+
+  .promise-text strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: white;
+  }
+
+  .promise-text p {
+    font-size: 14px;
+    color: #a09888;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* FOR WHO */
+  .for-who {
+    padding: 100px 80px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .for-who h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 48px;
+  }
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-bottom: 48px;
+  }
+
+  .audience-card {
+    background: var(--cream);
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+
+  .audience-card:hover { background: var(--accent-light); }
+
+  .audience-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: -4px; right: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--line);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .audience-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    margin-top: 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .audience-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.55;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* SCHEDULE */
+  .schedule {
+    background: var(--cream);
+    padding: 100px 80px;
+  }
+
+  .schedule-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .schedule h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 700;
+    margin-bottom: 48px;
+  }
+
+  .schedule-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .sched-item {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.2s;
+  }
+
+  .sched-item:last-child { border-bottom: none; }
+  .sched-item:hover { background: var(--accent-light); }
+
+  .sched-content {
+    padding: 20px 28px;
+  }
+
+  .sched-content strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .sched-content span {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* CTA FINAL */
+  .cta-final {
+    padding: 120px 80px;
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .cta-final h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .cta-final h2 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .cta-final p {
+    font-size: 17px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 48px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn-final {
+    display: inline-block;
+    background: var(--btn);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 20px 52px;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    margin-bottom: 20px;
+  }
+
+  .btn-final:hover {
+    background: var(--btn-hover);
+    transform: translateY(-2px);
+  }
+
+  .cta-price-note {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 60px 28px 40px; }
+    .hero-right { padding: 40px 28px 60px; }
+    .pain, .for-who { padding: 64px 28px; }
+    .promise { padding: 64px 28px; }
+    .schedule { padding: 64px 28px; }
+    .cta-final { padding: 80px 28px; }
+    footer { padding: 28px; flex-direction: column; gap: 8px; text-align: center; }
+    .pain-grid { grid-template-columns: 1fr; }
+    .pain-item { border-right: none !important; }
+    .pain-item:last-child { border-bottom: none; }
+    .promise-list { grid-template-columns: 1fr; gap: 36px; }
+    .audience-grid { grid-template-columns: 1fr; }
+    .sched-item { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="tag">Aula ao vivo · 1 hora</span>
+    <h1>Do Caos<br>à <em>Clareza</em></h1>
+    <p class="subtitle">Seu quadro de horários do zero — descubra quanto tempo você realmente tem para estudar e monte sua semana de uma vez por todas.</p>
+    <div class="hero-meta">
+      <div class="meta-item"><span class="dot"></span><span>📅 <strong>30 de março de 2026</strong></span></div>
+      <div class="meta-item"><span class="dot"></span><span>🕐 <strong>20h00</strong> — sala abre às 19h55</span></div>
+      <div class="meta-item"><span class="dot"></span><span>📍 <strong>Link do grupo do WhatsApp</strong> enviado por e-mail após a compra</span></div>
+      <div class="meta-item"><span class="dot"></span><span>⏱ Duração: <strong>1 hora</strong></span></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="price-card">
+      <p class="price-label">🔥 Preço de lançamento · 50 vagas</p>
+      <div class="price-value"><sup>R$</sup>17</div>
+      <p class="price-note">Este valor é exclusivo da primeira turma<br>e não será repetido</p>
+      <a href="https://pay.kiwify.com.br/z7XhHxO" target="_blank" class="btn-main">Garantir minha vaga →</a>
+      <p class="btn-note">Pix · Cartão · Boleto</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- DOR -->
+<section class="pain">
+  <span class="section-label">Você se reconhece aqui?</span>
+  <h2>Parece que o tempo nunca é suficiente — mas será que é verdade?</h2>
+  <div class="pain-grid">
+    <div class="pain-item">
+      <span class="check">📋</span>
+      <p><strong>Planejamento que dura dois dias</strong>Segunda começa com tudo organizado. Quarta, já caiu por terra. E você não entende por quê.</p>
+    </div>
+    <div class="pain-item">
+      <span class="check">🌀</span>
+      <p><strong>A sensação de estar sempre atrasado</strong>Não importa o quanto você estuda, a sensação é de que nunca é suficiente.</p>
+    </div>
+    <div class="pain-item">
+      <span class="check">⏳</span>
+      <p><strong>Horas que somem sem explicação</strong>Você termina o dia sem saber onde foi parar o tempo — e sem ter estudado o que precisava.</p>
+    </div>
+    <div class="pain-item">
+      <span class="check">😔</span>
+      <p><strong>Culpa por "falta de disciplina"</strong>Você coloca em si mesmo a culpa de não conseguir. Mas e se o problema for o método?</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- O QUE VOCÊ VAI GANHAR -->
+<section class="promise">
+  <div class="promise-inner">
+    <span class="section-label" style="color: var(--accent-light);">O que acontece nessa hora</span>
+    <h2>Você não vai só assistir.<br>Vai <em>fazer</em>.</h2>
+    <div class="promise-list">
+      <div class="promise-item">
+        <span class="promise-num">01</span>
+        <div class="promise-text">
+          <strong>Diagnóstico real do seu tempo</strong>
+          <p>Você vai contar, de verdade, quantas horas por semana tem disponíveis para estudar. Não uma estimativa — o número real.</p>
+        </div>
+      </div>
+      <div class="promise-item">
+        <span class="promise-num">02</span>
+        <div class="promise-text">
+          <strong>Quadro de horários preenchido ao vivo</strong>
+          <p>Passo a passo, com a minha orientação, você vai montar o seu quadro durante a aula. Sai com ele pronto na mão.</p>
+        </div>
+      </div>
+      <div class="promise-item">
+        <span class="promise-num">03</span>
+        <div class="promise-text">
+          <strong>Distribuição inteligente dos estudos</strong>
+          <p>Vai aprender a priorizar o que é mais importante e alocar o tempo certo para cada disciplina ou projeto.</p>
+        </div>
+      </div>
+      <div class="promise-item">
+        <span class="promise-num">04</span>
+        <div class="promise-text">
+          <strong>O segredo do tempo morto</strong>
+          <p>Como ganhar até 10 horas extras por semana sem tirar nada da sua rotina — usando os momentos que você já desperdiça.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PARA QUEM -->
+<section class="for-who">
+  <span class="section-label">Para quem é essa aula</span>
+  <h2>Se você estuda, essa aula é para você.</h2>
+  <div class="audience-grid">
+    <div class="audience-card" data-num="01">
+      <h3>Vestibulando & Enem</h3>
+      <p>Muita matéria, pouco tempo, pressão alta. O quadro de horários te dá clareza sobre onde concentrar energia.</p>
+    </div>
+    <div class="audience-card" data-num="02">
+      <h3>Universitário</h3>
+      <p>Trabalho, estágio, vida social e faculdade ao mesmo tempo. Você precisa de um sistema — não de mais força de vontade.</p>
+    </div>
+    <div class="audience-card" data-num="03">
+      <h3>Concurseiro</h3>
+      <p>Maratona longa, edital imenso. Saber exatamente quanto tempo você tem por semana muda completamente sua estratégia.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CRONOGRAMA -->
+<section class="schedule">
+  <div class="schedule-inner">
+    <span class="section-label">Cronograma da aula</span>
+    <h2>O que acontece em cada minuto</h2>
+    <div class="schedule-items">
+      <div class="sched-item">
+        
+        <div class="sched-content">
+          <strong>Por que o seu planejamento sempre falha</strong>
+          <span>O diagnóstico do problema real — e por que não é falta de disciplina.</span>
+        </div>
+      </div>
+      <div class="sched-item">
+        
+        <div class="sched-content">
+          <strong>Conhecendo o quadro de horários</strong>
+          <span>Estrutura, formatos disponíveis (PDF, planilha, digital) e como a maioria usa errado.</span>
+        </div>
+      </div>
+      <div class="sched-item">
+        
+        <div class="sched-content">
+          <strong>Preenchendo ao vivo: rotinas fixas</strong>
+          <span>Sono, alimentação, trabalho, faculdade, transporte. A base do seu quadro real.</span>
+        </div>
+      </div>
+      <div class="sched-item">
+        
+        <div class="sched-content">
+          <strong>O que todo mundo esquece</strong>
+          <span>Lazer, relacionamentos, redes sociais, imprevistos. Por que ignorar isso destrói qualquer planejamento.</span>
+        </div>
+      </div>
+      <div class="sched-item">
+        
+        <div class="sched-content">
+          <strong>Calculando e distribuindo os estudos</strong>
+          <span>Quanto tempo você realmente tem — e como distribuir de forma inteligente por disciplina.</span>
+        </div>
+      </div>
+      <div class="sched-item">
+        
+        <div class="sched-content">
+          <strong>Tempo morto e hábitos em camadas</strong>
+          <span>Como ganhar horas extras sem mudar nada na sua rotina atual.</span>
+        </div>
+      </div>
+      <div class="sched-item">
+        
+        <div class="sched-content">
+          <strong>Próximos passos</strong>
+          <span>O que vem depois do quadro de horários — e como continuar evoluindo.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="inscricao">
+  <h2>Chega de planejar<br>a semana <em>ideal.</em></h2>
+  <p>Vamos montar juntos a semana real — aquela que você vai conseguir cumprir de verdade.</p>
+  <a href="https://pay.kiwify.com.br/z7XhHxO" target="_blank" class="btn-final">Garantir minha vaga por R$17 →</a>
+  <span class="cta-price-note">🔥 50 vagas · Preço de lançamento · Não será repetido<br>Pix · Cartão de crédito · Boleto bancário</span>
+</section>
+
+<div class="section-divider"></div>
+
+<footer>
+  <span>Do Caos à Clareza — Aula ao Vivo</span>
+  <span>Dúvidas? Entre em contato pelo Instagram: <strong>@liasouzaestudos</strong></span>
+</footer>
+
+</body>
+</html>
